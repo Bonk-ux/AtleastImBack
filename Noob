@@ -31,78 +31,68 @@ end)()
 task.spawn(function() while task.wait() and trident.gc.cam do trident.gc.cam.SetMaxRelativeLookExtentsY(10000) end end)
 
 -- TOGGLES
-local function ToggleLongNeck() longNeck=not longNeck prism.CFrame=longNeck and origPrismCFrame-Vector3.yAxis*7 or origPrismCFrame end
-local function ToggleDrill() features.drillNoCooldown=not features.drillNoCooldown for _,v in getgc(true)do if type(v)=="table"and rawget(v,"type")=="MiningDrill"then v.AttackCooldown=features.drillNoCooldown and 0 or 0.15 end end end
+local function ToggleLongNeck() 
+    longNeck = not longNeck 
+    prism.CFrame = longNeck and (origPrismCFrame - Vector3.yAxis * 7) or origPrismCFrame 
+end
+local function ToggleDrill() 
+    features.drillNoCooldown = not features.drillNoCooldown 
+    for _,v in getgc(true) do 
+        if type(v)=="table" and rawget(v,"type")=="MiningDrill" then 
+            v.AttackCooldown = features.drillNoCooldown and 0 or 0.15 
+        end 
+    end 
+end
 
 -- KEYBINDS
 UIS.InputBegan:Connect(function(i,p)
     if p then return end
-    if i.KeyCode==Enum.KeyCode.L then ToggleLongNeck() end
-    if i.KeyCode==Enum.KeyCode.U then ToggleDrill() print("Drill Toggled") end
+    if i.KeyCode == Enum.KeyCode.L then ToggleLongNeck() end
+    if i.KeyCode == Enum.KeyCode.U then ToggleDrill() print("Drill Toggled") end
 end)
 
--- GUI
+-- GUI (L & U BUTTONS ONLY)
 local VirtualInputManager = game:GetService("VirtualInputManager")
 local playerGui = localPlayer:WaitForChild("PlayerGui")
 
--- CJ BUTTON
-local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "CJButtonGui"
-screenGui.ResetOnSpawn = false
-screenGui.Parent = playerGui
-
-local CJButton = Instance.new("TextButton")
-CJButton.Name = "CJButton"
-CJButton.Parent = screenGui
-CJButton.Text = "CJ"
-CJButton.Font = Enum.Font.SourceSansBold
-CJButton.TextSize = 28
-CJButton.TextColor3 = Color3.fromRGB(200, 200, 200)
-CJButton.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
-CJButton.BackgroundTransparency = 0.4
-CJButton.Size = UDim2.new(0, 70, 0, 70)
-CJButton.Position = UDim2.new(0.850000024, 29, 0.800000012, -75)
-CJButton.AnchorPoint = Vector2.new(0.5, 0.5)
-CJButton.BorderSizePixel = 0
-CJButton.AutoButtonColor = false
-
-local UICorner1 = Instance.new("UICorner")
-UICorner1.CornerRadius = UDim.new(1, 0)
-UICorner1.Parent = CJButton
-
-local UIStroke1 = Instance.new("UIStroke")
-UIStroke1.Thickness = 2
-UIStroke1.Color = Color3.fromRGB(40, 40, 40)
-UIStroke1.Transparency = 0.2
-UIStroke1.Parent = CJButton
-
-local function pressCJ()
-    VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.C, false, game)
-    VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.Space, false, game)
-end
-local function releaseCJ()
-    VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.C, false, game)
-    VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.Space, false, game)
-end
-CJButton.MouseButton1Down:Connect(pressCJ)
-CJButton.MouseButton1Up:Connect(releaseCJ)
+local panelGui = Instance.new("ScreenGui")
+panelGui.Name = "MinimalControlPanel"
+panelGui.ResetOnSpawn = false
+panelGui.Parent = playerGui
 
 -- L BUTTON
-local LButton = Instance.new("ImageButton")
-LButton.Name = "LButton"
-LButton.Parent = playerGui
-LButton.Size = UDim2.new(0, 85, 0, 85)
-LButton.Position = UDim2.new(0.85, -654, 0.8, -220)
-LButton.BackgroundTransparency = 1
-LButton.Image = "rbxassetid://3926305904"
-LButton.ImageRectOffset = Vector2.new(4, 4)
-LButton.ImageRectSize = Vector2.new(36, 36)
-LButton.ImageColor3 = Color3.fromRGB(180, 0, 255)
-LButton.MouseButton1Click:Connect(function()
-    VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.L, false, game)
-    task.wait(0.05)
-    VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.L, false, game)
-end)
+local LBtn = Instance.new("TextButton")
+LBtn.Name = "LButton"
+LBtn.Text = "L"
+LBtn.Font = Enum.Font.SourceSansBold
+LBtn.TextSize = 24
+LBtn.TextColor3 = Color3.new(1,1,1)
+LBtn.BackgroundColor3 = Color3.new(0.2,0.2,0.2)
+LBtn.Size = UDim2.new(0, 50, 0, 50)
+LBtn.Position = UDim2.new(0.08, 0, 0.02, 0)
+LBtn.AutoButtonColor = false
+local LCorner = Instance.new("UICorner", LBtn)
+LCorner.CornerRadius = UDim.new(0.2, 0)
+LBtn.MouseButton1Down:Connect(function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.L, false, game) end)
+LBtn.MouseButton1Up:Connect(function() VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.L, false, game) end)
+LBtn.Parent = panelGui
+
+-- U BUTTON
+local UBtn = Instance.new("TextButton")
+UBtn.Name = "UButton"
+UBtn.Text = "U"
+UBtn.Font = Enum.Font.SourceSansBold
+UBtn.TextSize = 24
+UBtn.TextColor3 = Color3.new(1,1,1)
+UBtn.BackgroundColor3 = Color3.new(0.2,0.2,0.2)
+UBtn.Size = UDim2.new(0, 50, 0, 50)
+UBtn.Position = UDim2.new(0.08, 60, 0.02, 0)
+UBtn.AutoButtonColor = false
+local UCorner = Instance.new("UICorner", UBtn)
+UCorner.CornerRadius = UDim.new(0.2, 0)
+UBtn.MouseButton1Down:Connect(function() VirtualInputManager:SendKeyEvent(true, Enum.KeyCode.U, false, game) end)
+UBtn.MouseButton1Up:Connect(function() VirtualInputManager:SendKeyEvent(false, Enum.KeyCode.U, false, game) end)
+UBtn.Parent = panelGui
 
 -- CROSSHAIR
 local CrosshairGui = Instance.new("ScreenGui")
